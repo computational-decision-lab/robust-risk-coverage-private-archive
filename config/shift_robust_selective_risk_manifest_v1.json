@@ -1,0 +1,17 @@
+{
+  "schema": "afb-independent-selective-risk-boundary-v1",
+  "scope_id": "shift-robust-selective-risk-v1",
+  "primary_object": "selective classification risk and coverage under a frozen abstention threshold",
+  "independent_from": [
+    "strategy update evaluation",
+    "proxy-selected policy procedures",
+    "interactive execution-market studies",
+    "reinforcement-learning policy studies",
+    "candidate lineage and deployment utility"
+  ],
+  "fresh_data_required": true,
+  "calibration_roots_per_environment": 512,
+  "confirmation_roots_per_cell": 512,
+  "source_workspace": "experiments/shift_robust_selective_risk",
+  "paper_workspace": "paper/shift_robust_selective_risk"
+}

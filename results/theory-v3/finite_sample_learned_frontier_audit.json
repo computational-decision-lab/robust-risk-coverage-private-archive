@@ -1,0 +1,108 @@
+{
+  "alpha": 0.2,
+  "conditional_error": [
+    0.5,
+    0.5,
+    0.3,
+    0.01,
+    0.005,
+    0.002
+  ],
+  "coverage_gap_bound": 0.038823601043990415,
+  "delta": 0.05,
+  "epsilon": 0.019411800521995207,
+  "margin_oracle_rule": "threshold_ge_0.5",
+  "margin_qualified_rules": [
+    "threshold_ge_0.5",
+    "threshold_ge_0.7",
+    "threshold_ge_0.9"
+  ],
+  "max_observed_coverage_gap_to_margin_oracle": 0.0,
+  "n": 8192,
+  "no_certificate_rate": 0.0,
+  "pass_rate": 1.0,
+  "passing_count_histogram": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 300,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "population_accepted_error": [
+    0.21305000000000002,
+    0.16305,
+    0.06305,
+    0.0030499999999999998,
+    0.00105,
+    0.0003
+  ],
+  "population_coverage": [
+    1.0,
+    0.9000000000000001,
+    0.7,
+    0.5,
+    0.3,
+    0.15
+  ],
+  "population_robust_risk": [
+    0.22305000000000003,
+    0.19227777777777777,
+    0.10435714285714284,
+    0.026099999999999998,
+    0.036833333333333336,
+    0.06866666666666667
+  ],
+  "population_slack": [
+    -0.023050000000000008,
+    0.006950000000000048,
+    0.06695,
+    0.08695000000000001,
+    0.048949999999999994,
+    0.019699999999999995
+  ],
+  "repetitions": 300,
+  "rho": 0.01,
+  "risk_failure_rate_conditional_on_selection": 0.0,
+  "risk_failure_rate_unconditional": 0.0,
+  "rules": [
+    "threshold_ge_0.1",
+    "threshold_ge_0.3",
+    "threshold_ge_0.5",
+    "threshold_ge_0.7",
+    "threshold_ge_0.9",
+    "threshold_ge_1.2"
+  ],
+  "schema": "finite-sample-learned-frontier-audit-v1",
+  "score_mass": [
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.15,
+    0.15
+  ],
+  "scores": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.2
+  ],
+  "seed": 20261110,
+  "selected_rule_counts": {
+    "threshold_ge_0.1": 0,
+    "threshold_ge_0.3": 0,
+    "threshold_ge_0.5": 300,
+    "threshold_ge_0.7": 0,
+    "threshold_ge_0.9": 0,
+    "threshold_ge_1.2": 0
+  },
+  "theorem_check": {
+    "is_confirmatory": false,
+    "oracle_gap_bound_checked_only_when_margin_oracle_exists": true,
+    "simulated_unconditional_failure_le_delta": true
+  }
+}

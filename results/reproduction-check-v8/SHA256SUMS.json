@@ -1,0 +1,95 @@
+{
+  "files": [
+    {
+      "file": "calibration_GaussianMargin-v1.csv",
+      "sha256": "9604d8e9919d69ee690941bf2909e772cf5d31b2928f8a5ca282db0fecd3ceec",
+      "size": 270094
+    },
+    {
+      "file": "calibration_ImbalancedMargin-v1.csv",
+      "sha256": "7a1b3167131c1bc7faa75246ea77d51af1bc5fa0d013a6daa0668c3122f11d58",
+      "size": 292124
+    },
+    {
+      "file": "confirmation_GaussianMargin-v1_nominal_bounded_shift.csv",
+      "sha256": "dc1310338a8970c62caca9c43f09e825479789073578b532dfc75154a593c8ff",
+      "size": 50066
+    },
+    {
+      "file": "confirmation_GaussianMargin-v1_nominal_nominal.csv",
+      "sha256": "d0b6fbd75c8581f9f8598ecbe87208e8800685aa102c055460eebbc393633226",
+      "size": 47205
+    },
+    {
+      "file": "confirmation_GaussianMargin-v1_nominal_stress.csv",
+      "sha256": "b584c351aa108f6c144e848496cda52b93f7c809ae790aaf474d794dfc5b0c7f",
+      "size": 47298
+    },
+    {
+      "file": "confirmation_GaussianMargin-v1_robust_bounded_shift.csv",
+      "sha256": "b257d5d1eed280ac085f4abd78c5b17e8ce3be1beaef04fa8c2494c6593bac68",
+      "size": 49554
+    },
+    {
+      "file": "confirmation_GaussianMargin-v1_robust_nominal.csv",
+      "sha256": "77615b96d6d992b30fe9f9b8f7366a10667c7ce4d1439d26fd5fa625ff5add86",
+      "size": 46693
+    },
+    {
+      "file": "confirmation_GaussianMargin-v1_robust_stress.csv",
+      "sha256": "2bb22886d4f8f39a94a72cd0159495a20528fb8cc203148a1ac5b9a504f18b34",
+      "size": 46786
+    },
+    {
+      "file": "confirmation_ImbalancedMargin-v1_nominal_bounded_shift.csv",
+      "sha256": "d575d204fa15876837e4909f89cbeedff2901e9d8be328ade5ff1fa50aff486e",
+      "size": 51444
+    },
+    {
+      "file": "confirmation_ImbalancedMargin-v1_nominal_nominal.csv",
+      "sha256": "01b0d304582b83004d75c54d6e5d406efc173bf61289c616e5dff8c779d4acfd",
+      "size": 48369
+    },
+    {
+      "file": "confirmation_ImbalancedMargin-v1_nominal_stress.csv",
+      "sha256": "137dd9987afe4e8bf06eb2f8a15c3a41e290563bfc70eb54a49bc5e108000c5d",
+      "size": 47873
+    },
+    {
+      "file": "confirmation_ImbalancedMargin-v1_robust_bounded_shift.csv",
+      "sha256": "3c8631475d003f1aa5e902e13ac71cfd1a62a55d60e3c457f8f312bae9d3903f",
+      "size": 50932
+    },
+    {
+      "file": "confirmation_ImbalancedMargin-v1_robust_nominal.csv",
+      "sha256": "4bacda029d5567f948f6b81229d8f19e86b0c821753c05e083435278751a71e3",
+      "size": 47857
+    },
+    {
+      "file": "confirmation_ImbalancedMargin-v1_robust_stress.csv",
+      "sha256": "1494a5508ddb08e57900069c9bd047da724b48cf01badc1934b82a35df910f50",
+      "size": 47361
+    },
+    {
+      "file": "execution_receipt.json",
+      "sha256": "ec605c756d9b4a426a1b5c9380f37a7eb4da699c426c4d68b3bae337f287e32b",
+      "size": 970
+    },
+    {
+      "file": "result_audit.json",
+      "sha256": "0426d228f941583f47bb87abb1a1ee6ef983dc13d66e82bfd4ca12cb6ff19db7",
+      "size": 8702
+    },
+    {
+      "file": "run.log",
+      "sha256": "e09dec409df2200275c7e30f6dac4df06eb639eb70897fa839ec6ea56ad3717c",
+      "size": 257
+    },
+    {
+      "file": "study_summary.json",
+      "sha256": "da46c9c0a23faa49fc14844ddb22cc3e95b34da627cb759aaac3504cf07d9d92",
+      "size": 14031
+    }
+  ],
+  "run_id": "reproduction-check-v8"
+}

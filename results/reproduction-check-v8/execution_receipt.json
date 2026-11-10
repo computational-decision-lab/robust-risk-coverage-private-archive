@@ -1,0 +1,26 @@
+{
+  "audit_status": "PASS",
+  "calibration_roots": 512,
+  "command": [
+    "experiments/shift_robust_selective_risk/reproduce_portable.py",
+    "--output",
+    "results/reproduction-check-v8",
+    "--calibration-roots",
+    "512",
+    "--confirmation-roots",
+    "512",
+    "--seed",
+    "20261119"
+  ],
+  "completed_at_utc": "2026-11-10T02:46:03.135148+00:00",
+  "confirmation_roots": 512,
+  "master_seed": 20261119,
+  "numpy_version": "2.2.6",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "protocol_sha256": "e304901f86380a6dbd0cd1ff9d13eb505314a6e8969ce21e3050d3cfa2094aaa",
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "runner_sha256": "805371d391fa18f72c1695d761e6202cd04e7e0474fdbb131bc6c878205c9f06",
+  "schema": "afb-shift-selective-risk-portable-reproduction-v1",
+  "started_at_utc": "2026-11-10T02:46:01.920532+00:00",
+  "wrapper_sha256": "f1e32432aa4a9ac08cf72f55d88ee21777b5b673f6467fad1e362c293e3a5073"
+}

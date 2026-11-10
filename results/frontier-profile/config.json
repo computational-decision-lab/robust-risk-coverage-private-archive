@@ -1,0 +1,21 @@
+{
+  "alpha": 0.05,
+  "delta": 0.05,
+  "master_seed": 20261112,
+  "n_bins": 40,
+  "profiles": [
+    "monotone",
+    "nonmonotone",
+    "hard"
+  ],
+  "replicates": 1000,
+  "rho": 0.01,
+  "sample_sizes": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "scope_id": "shift-robust-selective-risk-frontier-profile-exploratory-v1",
+  "status": "exploratory_theory_validation"
+}

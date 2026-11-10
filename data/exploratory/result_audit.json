@@ -1,0 +1,67 @@
+{
+  "checks": [
+    "training/calibration partition complete",
+    "training and calibration rows are disjoint",
+    "nominal and stress source rows are disjoint",
+    "adult.data source hash matches frozen UCI file",
+    "adult.test source hash matches frozen UCI file",
+    "nominal certificate arithmetic recomputes",
+    "TV certificate arithmetic recomputes",
+    "nominal/nominal: error mass recomputes",
+    "nominal/nominal: coverage recomputes",
+    "nominal/nominal: selective risk recomputes",
+    "nominal/stress_female: error mass recomputes",
+    "nominal/stress_female: coverage recomputes",
+    "nominal/stress_female: selective risk recomputes",
+    "nominal/bounded_mixture_empirical_pool: error mass recomputes",
+    "nominal/bounded_mixture_empirical_pool: coverage recomputes",
+    "nominal/bounded_mixture_empirical_pool: selective risk recomputes",
+    "robust/nominal: error mass recomputes",
+    "robust/nominal: coverage recomputes",
+    "robust/nominal: selective risk recomputes",
+    "robust/stress_female: error mass recomputes",
+    "robust/stress_female: coverage recomputes",
+    "robust/stress_female: selective risk recomputes",
+    "robust/bounded_mixture_empirical_pool: error mass recomputes",
+    "robust/bounded_mixture_empirical_pool: coverage recomputes",
+    "robust/bounded_mixture_empirical_pool: selective risk recomputes"
+  ],
+  "checks_passed": 25,
+  "failures": [],
+  "files": {
+    "adult_logistic_pipeline.joblib": {
+      "sha256": "d03dd0ea2fde780d686394acab7e585660a88b9c7ef6642112ba44b7b8c756eb",
+      "size": 7494
+    },
+    "calibration_scores.csv": {
+      "sha256": "5afb1095fd520804dd57724208f4dba24876492e22bd5aa7bcfae42571f8d37d",
+      "size": 182850
+    },
+    "calibration_thresholds.csv": {
+      "sha256": "f1cd0bc9762f2f2c3938f3d945bca835af0775f45665dad7c8a527ddbc416e94",
+      "size": 1711
+    },
+    "confirmation_summary.csv": {
+      "sha256": "0a353b9c3006cc292eca5d2af2ae2776caafbc621fb9926cba5961c0642c7e44",
+      "size": 1075
+    },
+    "execution_receipt.json": {
+      "sha256": "c4898dddadf6fc63ddd8878580de13aa987c1aef2209252fb171c9e6cf181a55",
+      "size": 795
+    },
+    "heldout_scores.csv": {
+      "sha256": "a01026a54c4b1a3ade3bf44a1f6258fa1ae46e162c2d61f5f1fe3356f600e8f9",
+      "size": 406070
+    },
+    "mixture_scores.csv": {
+      "sha256": "cbfc0bb3cb64aae90693d9338d77bd9a7e54a76b7e7cddc8b45256e882aae059",
+      "size": 330869
+    },
+    "study_summary.json": {
+      "sha256": "4700706bce5b7a85f54cad378da00d0b8ae970cef0822830d38be9af411cca2c",
+      "size": 9795
+    }
+  },
+  "schema": "selective-risk-selective-risk-adult-extension-audit-v1",
+  "status": "PASS"
+}

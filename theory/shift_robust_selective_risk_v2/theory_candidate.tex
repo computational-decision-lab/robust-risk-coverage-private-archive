@@ -1,0 +1,251 @@
+% Candidate results for a theory extension. This file is not integrated into
+% the manuscript and makes no claim of novelty.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\title{Candidate Theory: Uniform TV-Robust Selective Risk and Coverage}
+\author{Research design note}
+\date{}
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Complete derivations for candidate results; novelty
+is unverified. The ingredients are classical, and no Featured-level claim is
+made.
+
+\paragraph{Setup.}
+Let $(S,E)$ be a confidence score and binary error indicator under a
+calibration law $P$, with $S\geq 0$ and $E=1$ denoting a base-classifier
+error. For a threshold $t\geq 0$, let
+\[
+ A_t=\{S\geq t\},\qquad q(t)=P(E=1,A_t),\qquad c(t)=P(A_t).
+\]
+For any deployment law $Q$, selective risk is
+$Q(E=1,A_t)/Q(A_t)$ when $Q(A_t)>0$. Define the event-convention total
+variation ball
+\[
+ \mathcal U_\rho(P)=\{Q:\operatorname{TV}(Q,P)\leq\rho\},\qquad
+ \operatorname{TV}(Q,P)=\sup_G|Q(G)-P(G)|.
+\]
+Unless stated otherwise, this ambiguity set does not constrain $Q$ to be
+absolutely continuous with respect to $P$. Exact attainment below assumes the
+accepted-error cell is nonempty in the outcome space. If it is empty, or if
+$Q\ll P$ is imposed and it has zero $P$-mass, the displayed expression is a
+valid upper bound but may not be sharp.
+
+The score/selector is fixed before observing calibration and deployment
+outcomes. Calibration observations are iid from $P$. A fitted score therefore
+requires an independent training sample, valid cross-fitting, or a separate
+uniform-complexity argument; fitting it on the same calibration labels does not
+satisfy this theorem. The values $\alpha$, $\rho$, and $\delta$ are registered
+before calibration. A finite predeclared family can be handled by allocating
+the failure probability, while post-outcome radius or target selection needs a
+simultaneous construction.
+
+\begin{theorem}[Exact TV frontier]
+For a measurable acceptance event $A$ with $c=P(A)>0$, write
+$b=P(E=1,A)$. Then
+\[
+ \sup_{Q\in\mathcal U_\rho(P):Q(A)>0}
+       \frac{Q(E=1,A)}{Q(A)}
+   =\min\left\{1,\frac{b+\rho}{c}\right\}.
+\]
+Consequently, for $0\leq\alpha<1$, the condition
+\[
+ b+\rho\leq\alpha c
+\]
+is sufficient for risk control over the TV ball and is necessary under the
+exact-attainment condition.
+Under this fixed-kernel model, the exact robust risk is the support-function
+root
+\[
+R_\rho(a)=\inf\left\{r\in[0,1]:
+\sup_{Q:\operatorname{TV}(Q,P)\leq\rho}
+\mathbb E_Q[a(S)(E-r)]\leq0\right\},
+\]
+not generally the weighted certificate. For $\rho=0$, positive coverage
+additionally requires $\mathbb P(w(S)\geq0)>0$; otherwise only the
+zero-coverage rule is feasible.
+\end{theorem}
+
+\begin{proof}
+Partition the outcome space into $B=A\cap\{E=1\}$,
+$C=A\cap\{E=0\}$, and $D=A^c$. Their $P$ masses are $b,c-b,1-c$.
+Let $r=\min\{1,(b+\rho)/c\}$. If $\rho<c-b$, then $r=(b+\rho)/c<1$.
+The function $f_r=\mathbb{1}_B-r\mathbb{1}_A$ takes values
+$(1-r,-r,0)$ on $(B,C,D)$ and has oscillation one. The TV expectation
+inequality gives
+\[
+ \mathbb{E}_Q f_r
+ \leq \mathbb{E}_P f_r+\operatorname{TV}(Q,P)\operatorname{osc}(f_r)
+ \leq b-rc+\rho=0.
+\]
+Thus $Q(B)/Q(A)\leq r$ whenever $Q(A)>0$. For $\rho=0$ this gives the
+nominal ratio directly; for $c=0$ the conditional ratio is undefined and the
+theorem intentionally excludes that case. Moving $\rho$ mass from $C$
+to a point in the nonempty cell $B$ is feasible and attains this ratio.
+If $\rho\geq c-b$, moving all accepted-correct mass from $C$ to $B$
+attains risk one, the largest possible value. The robust certificate follows
+from the displayed frontier because $\alpha<1$.
+\end{proof}
+
+\paragraph{Continuum-threshold concentration.}
+Given $N$ iid calibration observations $(S_i,E_i)$, let $\hat q(t)$ and
+$\hat c(t)$ be the empirical quantities. Set
+\[
+ \epsilon_N(\delta)=\sqrt{\frac{\log(4/\delta)}{2N}}.
+\]
+For the error process, define $U=S$ when $E=1$ and $U=-1$ otherwise (the
+value $-\infty$ is equivalent because $S\geq0$); then
+$P(U\geq t)=q(t)$ for every $t\geq0$. Applying the one-sided DKW/Massart
+inequality $P(\sup_t(\widehat F_N(t)-F(t))>\epsilon)
+\leq \exp(-2N\epsilon^2)$
+bounds to both directions of the two tail processes and union bounding the
+four events gives, with probability at least $1-\delta$, simultaneously for
+all $t\geq0$,
+\[
+ q(t)\leq\hat q(t)+\epsilon_N,\qquad
+ c(t)\geq\hat c(t)-\epsilon_N,\qquad
+ \hat q(t)\leq q(t)+\epsilon_N,\qquad
+ \hat c(t)\geq c(t)-\epsilon_N.
+\]
+The reverse directions $\hat q(t)\leq q(t)+\epsilon_N$ and
+$\hat c(t)\geq c(t)-\epsilon_N$ are also part of this event and are needed
+for the oracle comparison below.
+
+\begin{theorem}[Uniform TV certificate and coverage oracle inequality]
+Assume $0<\alpha<1$ and that $\rho$ is fixed independently of the
+calibration outcomes. Any data-selected threshold $\hat t$ satisfying
+\[
+ \hat q(\hat t)+\epsilon_N+\rho
+ \leq \alpha\bigl(\hat c(\hat t)-\epsilon_N\bigr)
+\]
+has selective risk at most $\alpha$ under every
+$Q\in\mathcal U_\rho(P)$, with probability at least $1-\delta$.
+Furthermore, if some $t_\star$ has margin
+\[
+ \alpha c(t_\star)-q(t_\star)-\rho
+ \geq 2(1+\alpha)\epsilon_N,
+\]
+then $t_\star$ passes the empirical certificate on the same event. If
+$\hat t$ maximizes empirical coverage among all empirically passing
+thresholds, then
+\[
+ c(\hat t)\geq c(t_\star)-2\epsilon_N.
+\]
+\end{theorem}
+
+\begin{proof}
+On the simultaneous DKW event, $q\leq\hat q+\epsilon_N$ and
+$c\geq\hat c-\epsilon_N$. Hence an empirical pass implies
+\[
+ q(\hat t)+\rho
+ \leq \hat q(\hat t)+\epsilon_N+\rho
+ \leq \alpha(\hat c(\hat t)-\epsilon_N)
+ \leq \alpha c(\hat t),
+\]
+and the exact TV frontier supplies the risk guarantee. The empirical
+inequality also implies $\alpha(\hat c-\epsilon_N)\geq\rho+\epsilon_N$;
+since $\alpha<1$, this yields $\hat c-\epsilon_N>\rho$.
+
+For the oracle statement, use the reverse one-sided inequalities on the same
+four-event DKW event. The margin implies
+\[
+ \hat q(t_\star)+\epsilon_N+\rho
+ \leq q(t_\star)+\rho+2\epsilon_N
+ \leq \alpha c(t_\star)-2\alpha\epsilon_N
+ \leq \alpha(\hat c(t_\star)-\epsilon_N),
+\]
+where the last inequality uses $\hat c(t_\star)\geq c(t_\star)-\epsilon_N$.
+so $t_\star$ passes. Empirical coverage maximization gives
+$\hat c(\hat t)\geq\hat c(t_\star)$. Applying the coverage deviation
+bound twice proves
+\[
+ c(\hat t)\geq\hat c(\hat t)-\epsilon_N
+ \geq\hat c(t_\star)-\epsilon_N
+ \geq c(t_\star)-2\epsilon_N.
+\]
+\end{proof}
+
+For a finite calibration sample, an empirical coverage maximizer exists after
+a deterministic tie-break because the tail sets are represented by $t=0$, the
+observed score values, and one threshold above the largest observed score.
+For a general score space, the theorem means any measurable maximizer (or an
+explicit measurable approximate maximizer with the corresponding optimization
+error). If only the conventional two-sided DKW inequality with prefactor $2$
+is cited, replace $\epsilon_N$ by
+$\sqrt{\log(8/\delta)/(2N)}$; the displayed radius uses the one-sided form.
+
+\begin{theorem}[Coverage-maximizing robust selector]
+Let $a(S)\in[0,1]$ be a randomized acceptance rule, with randomization
+independent of $E$ conditional on $S$. Write
+$\eta(s)=P(E=1\mid S=s)$ and $w(s)=\alpha-\eta(s)$. The TV certificate is
+\[
+ \mathbb{E}[a(S)w(S)]\geq\rho.
+\]
+If $0\leq\rho\leq\mathbb{E}[w(S)_+]$, a maximum-coverage rule for this
+certificate accepts an upper level set of $w$ with at most one randomized
+boundary level. The cutoff may be chosen nonpositive. If
+$\rho\leq\mathbb{E}[w(S)]$, the always-accept selector is feasible and is the
+full-coverage optimum. If $\mathbb{E}[w(S)]<\rho\leq\mathbb{E}[w(S)_+]$,
+full coverage is infeasible but a selective rule remains feasible. If
+$\eta(s)$ is nonincreasing in $s$, the rule is an upper threshold in $s$.
+For deterministic selectors, under the exact-attainment condition in the
+first theorem this is a maximum-coverage rule among TV-risk-certified
+selectors. For randomized selectors with a TV ball only on $(S,E)$, it
+maximizes the sufficient certificate; exact equality is not automatic because
+the fixed randomization kernel restricts the induced augmented-space laws.
+\end{theorem}
+
+\begin{proof}
+The problem is the continuous knapsack program
+\[
+ \max_{0\leq a\leq1}\mathbb{E}[a(S)]
+ \quad\text{subject to}\quad
+ \mathbb{E}[a(S)w(S)]\geq\rho.
+\]
+Its maximum attainable left side is $\mathbb{E}[w_+]$, so the stated
+condition is exactly feasibility. Always-accept is feasible exactly when
+$\rho\leq\mathbb{E}[w]$; when feasible it maximizes coverage. Otherwise,
+every point with positive $w$ and every point with
+zero $w$ must be accepted at an optimum: adding such a point increases
+coverage without harming feasibility. Among negative-weight points, accepting
+one with a larger $w$ (smaller slack cost $-w$) before a point with smaller
+$w$ weakly improves feasibility at the same coverage. Sorting by $w$ and
+randomizing at one boundary therefore gives an optimum. Since positive
+weights should not be rejected, the cutoff is nonpositive. If $\eta$ is
+nonincreasing in $s$, $w$ is nondecreasing in $s$, so upper level sets of
+$w$ are upper thresholds in $s$.
+\end{proof}
+
+\paragraph{Novelty caveat.}
+These statements combine TV duality, one-sided DKW, and a standard
+continuous-knapsack/reject-option argument. The closest literature includes
+Chow's reject-option theory, Liang, Peng, and Sun (TMLR 2024) on selective
+classification under distribution shifts, Learn-Then-Test (Annals of
+Applied Statistics 2025), Calibrated Selective Classification (Fisch et al.,
+2022), and Gao, Hu, and Zhao (2024) on selective risk control. No novelty
+claim is warranted until full-text theorem/proof comparison establishes that
+the exact TV frontier and uniform oracle statement are not already covered.
+Even if that comparison is favorable, this may be too incremental for a
+Featured-level contribution. In particular, randomized-selector semantics
+must not be presented as an exact TV frontier under the original $(S,E)$ ball.
+A boundary check is constant $S$, $P(E=1)=0.01$, $a=0.5$, $\alpha=0.05$,
+and $\rho=0.03$: fixed-kernel risk is $0.04$, the weighted certificate fails,
+and the augmented-space risk is $0.07$.
+
+\paragraph{Numerical check plan (not run).}
+Enumerate random three-cell masses and TV radii; solve the target-cell LP and
+compare its maximum ratio with $\min\{1,(b+\rho)/c\}$. Include the cases
+$b=0$, $b=c$, $\rho=0$, $\rho=c-b$, $\rho>c-b$, $c=1$, empty error cell,
+zero coverage (which must be reported as undefined), and an added $Q\ll P$
+restriction. For the DKW rule, simulate continuous and
+atomic score distributions and verify the uniform upper/lower events and
+coverage oracle inequality. On finite score support, compare the selector
+LP with sorting by $w=\alpha-\eta$, and include a nonmonotone $\eta(s)$
+case where a raw-score threshold is suboptimal. These are proof checks, not
+confirmatory paper results.
+\end{document}
