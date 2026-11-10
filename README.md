@@ -80,6 +80,34 @@ archive. It does not claim Featured status, external-team validation, or
 originality clearance against every neighboring selective-risk method. Claims
 should be read together with the limitations and novelty boundary in the paper.
 
+## Prospective risk--coverage--compute extension
+
+The `theory/risk_coverage_compute/` package is a separate prospective
+extension. It implements exact finite-support TV support functions, robust
+conditional loss, normalized compute cost, finite-policy frontier selection,
+and a Weissman finite-support empirical certificate. The accompanying
+`research/risk_coverage_compute/` notes and audits make its assumptions and
+novelty boundary explicit.
+
+Run its focused checks with:
+
+```bash
+python -m pytest -q \
+  tests/test_risk_coverage_compute_frontier.py \
+  tests/test_risk_coverage_compute_audit.py \
+  tests/test_risk_coverage_compute_structured_shift.py
+python -m theory.risk_coverage_compute.finite_support_audit
+python -m theory.risk_coverage_compute.structured_shift_audit
+```
+
+This extension requires a predeclared finite support, iid request or episode
+units, a complete potential-outcome action slate, normalized bounded loss and
+cost, and a declared valid TV radius. It does not estimate an unknown
+high-dimensional TV distance, recover counterfactual routes from action-only
+logs, or turn agent tool calls into iid samples. Its current novelty status is
+prospective and not established; no foundation-model or agent result is
+claimed.
+
 ## Citation
 
 See `CITATION.cff`. The top-level MIT license applies to the original
