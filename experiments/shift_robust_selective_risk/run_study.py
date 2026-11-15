@@ -6,16 +6,12 @@ import argparse
 import csv
 import hashlib
 import json
-import os
 from pathlib import Path
 from typing import Iterable
 
 import numpy as np
 
 SCOPE_ID = "shift-robust-selective-risk-v1"
-# The repository version accepts a caller-selected output root.  The
-# claim-bearing run used a separately mounted artifact volume.
-HK_ROOT = Path(os.environ.get("SELECTIVE_RISK_STORAGE_ROOT", Path.cwd()))
 THRESHOLDS = (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0)
 ALPHA = 0.05
 N_POINTS = 256
@@ -135,8 +131,8 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 def run(output: Path, calibration_roots: int, confirmation_roots: int, seed: int) -> None:
     output = output.resolve()
-    if not str(output).startswith(str(HK_ROOT.resolve()) + "/"):
-        raise RuntimeError("outputs must be under the selected storage root")
+    if output.exists() and any(output.iterdir()):
+        raise RuntimeError("refusing to overwrite an existing attempt")
     output.mkdir(parents=True, exist_ok=True)
     calibration_summary = {}
     for env in ENVIRONMENTS:
@@ -216,7 +212,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--calibration-roots", type=int, default=512)
     parser.add_argument("--confirmation-roots", type=int, default=512)
-    parser.add_argument("--seed", type=int, default=20261113)
+    parser.add_argument("--seed", type=int, default=20261119)
     args = parser.parse_args()
     run(args.output, args.calibration_roots, args.confirmation_roots, args.seed)
     return 0

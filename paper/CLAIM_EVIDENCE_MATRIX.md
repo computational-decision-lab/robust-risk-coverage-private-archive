@@ -1,23 +1,24 @@
-# Claim-evidence matrix for v8 candidate
+# Claim–evidence matrix: paper one, v9
 
-This matrix is part of the anonymous research package. It records the
-strongest evidence that supports each claim and the boundary that must remain
-in the manuscript.
+The paths below are relative to the anonymous reproducibility package.
+The manuscript is a scoped TMLR candidate; acceptance, editorial clearance,
+and novelty beyond the stated specialization are not established by this file.
 
-| Claim | Evidence | Status | Boundary |
+| Claim | Evidence | Type | Required boundary |
 |---|---|---|---|
-| The finite-grid nominal and event-level TV certificates are valid under iid point-level sampling and a declared TV radius. | `main.tex`, finite-grid lemma and proof; fixed-score v5 result audit (113 checks). | Confirmatory, conditional | This is a standard concentration and TV specialization, not a new general conformal theorem. |
-| The exact deterministic-event TV conditional-risk functional is the stated three-cell expression. | `main.tex`, Theorem 1; 24 finite-support LP checks with maximum absolute error `1.11e-16`. | Proof-audited and numerically checked | Exactness requires the stated event-level ambiguity set and an attainable accepted-error cell. |
-| The maximum-coverage selector for the certificate is an upper level set of conditional slack. | `main.tex`, Theorem 2 and rearrangement proof; monotone and nonmonotone numerical cases. | Population oracle result | The conditional error curve is unknown; the finite sample does not learn a distribution-free frontier. |
-| A nonmonotone conditional-error profile can make a raw score threshold suboptimal. | Constructed counterexample; maximum threshold/oracle coverage gap `0.995509...`. | Numerical counterexample | This is not a claim about the two primary synthetic populations. |
-| The fixed signed-margin rule passes the registered nominal and 1% contamination certificates in the two synthetic populations. | `confirmatory-20261109-v5`; independent result audit PASS, 113 checks. | Confirmatory, conditional | It applies only to the declared synthetic laws, score, grid, and point-level iid estimand. |
-| The fitted-score, Adult, and Covertype workflows are executable and auditable. | Independent audits: 228, 219, and 26 checks, respectively. | Exploratory | Adult has no selected threshold; Covertype is conditional on a finite empirical pool and does not establish geographic or population validity. |
-| The direct stress law can violate the target despite a nominal/TV certificate. | Fresh stress cells in the fixed-score and fitted-score records. | Confirmatory stress diagnostic / exploratory fitted-score result | The stress law is outside the declared TV envelope; no arbitrary-shift guarantee follows. |
-| A finite-class rule can be selected after calibration while retaining a TV-risk certificate. | `main.tex`, Section 7; v3 proof note; HK audit with 5,000 independent repetitions. | Proof-audited, novelty open | The class and score are fixed independently of calibration, and the oracle comparison requires a margin. |
+| Theorem 1: exact worst-case binary conditional risk of a deterministic event is min(1, (b+rho)/c). | `paper/main.tex`, Theorem 1 and least-favorable transfer proof; `evidence/frontier/frontier_cases.json`; `theory/shift_robust_selective_risk_v2/validate_generalized_tv_support.py`. | Analytic; independent LP check | Event-convention TV, c>0, unrestricted laws on the declared space, and an attainable accepted-error cell. Exactness need not hold under support restrictions. |
+| Theorem 2: maximum nominal coverage of the TV certificate is an upper level set of conditional slack. | `paper/main.tex`, Theorem 2; `evidence/frontier/`; `evidence/rho_curve/rho_curve.csv`. | Population oracle | Conditional error is unknown. Fractional rules optimize a sufficient certificate for a fixed randomizer; exact robust-risk optimization requires the enlarged randomizer ambiguity model. Atomic deterministic classes can have an integrality gap. |
+| Monotone conditional error permits confidence thresholds; nonmonotone error can make them suboptimal. | `evidence/frontier/frontier_cases.json`; `evidence/rho_curve/`. | Constructed mathematical examples | These profiles are not estimated from the main synthetic populations or public datasets. |
+| Theorem 3: calibration-dependent choice from an independently fixed finite class retains simultaneous TV-risk control and a margin-qualified coverage comparison. | `paper/main.tex`, Theorem 3; `evidence/finite_class/finite_sample_learned_frontier_audit_confirmatory_v1.json`; `tests/test_finite_sample_learned_frontier.py`. | Analytic; 5,000-run numerical check | iid nominal calibration; independent score/class; declared radius; comparison only to members with margin at least 2(1+alpha)epsilon. Simulation is not a proof of probability coverage. |
+| The two primary synthetic populations have positive certificates at rho=0.01 and alpha=0.05. | `evidence/confirmatory/study_summary.json`, all 14 root-level CSV files; `scripts/audit_shift_robust_selective_risk_results.py`. | Frozen confirmatory cohort | 512 roots per cell, 256 iid points per root; root is an accounting unit, not the independent unit for the bound. Nominal and robust methods select the same 0.5 threshold. |
+| The exact gate is less conservative than the separate numerator/denominator TV ratio screen in one calibration arm. | All seven thresholds in each calibration CSV; manuscript calibration diagnostics. | Calibration-side comparison | Simultaneous calibration evidence only. Alternative-threshold deployment risks were not independently collected. |
+| Fitted synthetic scores support workflow portability. | `evidence/learned_score/`; independent refitting/regeneration auditor. | Exploratory | One-dimensional logistic models, independent training/calibration/confirmation, declared synthetic laws only. |
+| Adult yields no certificate. | `evidence/adult/`; independent arithmetic and source-row audit. | Exploratory negative result | The theta=4 endpoint is descriptive. The empirical mixture is not independent confirmation. |
+| Covertype gives one nominal certificate and no positive shifted certificate. | `evidence/covertype/`, scored draws, split indices and independent refitting audit. | Exploratory finite-pool result | Calibration and confirmation are independent draws with replacement from a fixed evaluation pool. They may repeat original source rows; the target is that finite pool, not geographic generalization. |
+| Stress outside the declared envelope exceeds the risk target. | All retained fixed-score stress cells and fitted-score stress records. | Prespecified stress diagnostic | Does not invalidate the within-envelope theorem or identify the TV radius from data. |
 
-The package does not claim Featured certification, a novel theorem, arbitrary
-shift validity, or broad learned-model generalization. Those statements would
-require evidence not present in this release. Foundation-model and agent
-applications remain future work until independently generated outputs,
-declared shifts, and valid trajectory-level statistical units are available.
-
+The package includes complete selected-rule outcomes and historical-attempt
+records. Portable source changes and anonymization are recorded separately
+from scientific records in `EXPORT_PROVENANCE.json`; published hashes refer
+to the exported files. A successful automated audit checks stated identities
+and provenance, not external scientific replication or guaranteed acceptance.
