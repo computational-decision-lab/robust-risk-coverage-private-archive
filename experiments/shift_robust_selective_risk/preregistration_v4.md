@@ -84,6 +84,7 @@ The guarantee is conditional on iid point-level sampling and the declared
 point-distribution TV envelope. This is a finite-grid calibration protocol,
 not a novel general theorem, an arbitrary-shift guarantee, or a result about
 learned policy updates. The score is fixed and not trained or searched in
-this study. The experiment uses no external study artifacts, model weights,
-candidate lineages, or outcome tables. Its scope is limited to the fixed-score
-selective-risk object described here.
+this study. The experiment uses no related separately disclosed submission or prior market/RL observations,
+code, model weights, candidate lineages, or outcome tables. The authors must
+still disclose concurrent or related work to TMLR editors; independent
+scientific content does not mean no shared authorship or research history.

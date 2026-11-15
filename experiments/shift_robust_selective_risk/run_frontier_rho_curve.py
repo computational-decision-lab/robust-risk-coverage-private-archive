@@ -11,6 +11,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -101,11 +102,11 @@ def suffix_frontier(eta: np.ndarray, rho: float) -> tuple[float, float, int | No
     return best
 
 
-def run(output: Path, storage_root: Path | None = None, rhos: tuple[float, ...] = DEFAULT_RHOS) -> None:
+def run(output: Path, storage_root: Path, rhos: tuple[float, ...] = DEFAULT_RHOS) -> None:
     output = output.resolve()
-    storage_root = (storage_root or output.parent).resolve()
-    if not output.is_relative_to(storage_root):
-        raise RuntimeError("rho-curve output must be under the selected storage root")
+    storage_root = storage_root.resolve()
+    if not storage_root.is_dir() or not output.is_relative_to(storage_root):
+        raise RuntimeError("rho-curve output must be under mounted HK storage")
     if output.exists() and any(output.iterdir()):
         raise RuntimeError(f"refusing to overwrite non-empty output: {output}")
     output.mkdir(parents=True, exist_ok=True)
@@ -173,7 +174,7 @@ def run(output: Path, storage_root: Path | None = None, rhos: tuple[float, ...] 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--storage-root", type=Path, default=None)
+    parser.add_argument("--storage-root", type=Path, required=True)
     args = parser.parse_args()
     run(args.output, args.storage_root)
     return 0

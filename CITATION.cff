@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the anonymous manuscript and this reproducibility archive."
 title: "Robust Risk-Coverage Frontiers for Selective Decisions under Declared Distribution Shift"
+message: "Please cite the repository and the accompanying manuscript."
 type: software
-abstract: "Anonymous reproducibility materials for event-level total-variation selective-risk certification."
-version: "v8"
-date-released: 2026-11-10
+authors:
+  - name: "Computational Decision Lab"
+date-released: 2026-11-15
 license: MIT
+repository-code: "https://github.com/computational-decision-lab/robust-risk-coverage"

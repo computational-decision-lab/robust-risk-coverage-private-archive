@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Numerically validate the sharp TV frontier and robust coverage oracle.
 
-This is a theory-validation experiment, not a claim-bearing study. Outputs use
-the caller-selected path.
+This is a theory-validation experiment, not a replacement for the frozen v6
+claim-bearing cohort. All outputs are written to the HK storage root supplied
+on the command line.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
