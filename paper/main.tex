@@ -15,7 +15,7 @@
 \newcommand{\Ccert}{C^*_{\mathrm{cert}}}
 \newtheorem{theorem}{Theorem}
 
-\title{Robust Risk--Coverage Frontiers for Selective Decisions under Declared Distribution Shift\thanks{During this work, the authors used ChatGPT and Codex (OpenAI) for research discussion and ideation, literature exploration, drafting mathematical arguments and code, implementing experiments, manuscript organization, language editing, and critical feedback. Claude Opus (Anthropic) was used for manuscript polishing and critical feedback. The authors take full responsibility for the manuscript, including its ideas, mathematical arguments, experimental results, code, and references.}}
+\title{Robust Risk--Coverage Frontiers for Selective Decisions under Declared Distribution Shift\thanks{Large language models were used to assist with manuscript preparation. The authors take full responsibility for the manuscript's content.}}
 \author{Anonymous authors}
 \date{}
 
@@ -861,12 +861,27 @@ synthetic confirmation supports the declared bounded-shift certificates.
 Nominal and robust rules coincide in the main cohort; Adult and Covertype
 provide no positive shifted certificate. The evidence supports a conservative
 certification procedure with explicit feasibility limits, without establishing
-a general empirical coverage advantage. Its guarantees require iid
-calibration, an independently fixed score and rule class, a valid declared
-TV radius, and positive accepted mass. The practical implication is a way to
-make the coverage cost of a stated robustness requirement explicit. Better
-finite-sample efficiency and positive public-data shifted certification
-remain necessary evidence for broader deployment claims.
+a general empirical coverage advantage. The practical implication is a way to
+make the coverage cost of a stated robustness requirement explicit.
+
+\paragraph{Limitations.}
+The theory is conditional on an event-level total-variation ball, a fixed score
+and rule class, iid calibration, and positive accepted mass. The empirical
+study contains two synthetic populations, one fitted one-dimensional score,
+and two public tabular extensions. Adult and Covertype do not yield a positive
+shifted certificate, so the study does not establish broad distributional
+generalization, invariance across model classes, or deployment utility. It
+also does not claim a positive public-data improvement or external production
+validation.
+
+\paragraph{Future research.}
+Future work should extend the certificate to richer ambiguity sets and learned
+score--rule classes while retaining pre-registered finite-sample guarantees.
+Useful directions include tighter data-efficient bounds, power analyses for
+detecting feasible coverage, larger independently curated datasets with
+positive shifted certificates, and cost-sensitive multi-stage deployment
+studies. Each direction requires a new registered experiment; it cannot be
+inferred by reinterpreting the negative shifted results reported here.
 
 \bibliographystyle{style/tmlr}
 \bibliography{references}
